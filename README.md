@@ -165,6 +165,53 @@ O dinheiro cai direto na conta do Mercado Pago do negócio. O sistema confirma o
 - quando o cliente volta do checkout;
 - pelo aviso automático que o Mercado Pago envia para `/api/webhooks/mercadopago/<id-do-negócio>`.
 
+
+### 5. Agente de IA no WhatsApp (opcional)
+
+Um assistente que responde quem manda mensagem para o seu WhatsApp: tira dúvidas sobre o Arvan e marca, remarca ou cancela uma demonstração com você. Usa a API oficial do WhatsApp (Meta) e o Gemini (Google). As demonstrações caem na agenda de um negócio seu dentro do próprio Arvan, então aparecem no painel e você recebe o aviso no celular.
+
+- Entende texto e áudio. Para foto, figurinha e outros, pede para a pessoa escrever.
+- Se você responder uma conversa pelo app WhatsApp Business (no modo em que o app e a API usam o mesmo número), o agente fica quieto nela por 12 horas.
+- Cada número pode ter até 2 demonstrações marcadas. Há um limite de mensagens por hora por número e por dia no total, para a conta do Gemini não disparar.
+- O que o agente sabe e o jeito de falar ficam em `src/config/whatsapp-agent.ts`.
+
+**a) A agenda das demonstrações**
+1. Crie uma conta de negócio no Arvan para isso (pode ser a mesma do `/admin`, com o seu e-mail).
+2. Em **Profissionais**, deixe só você, com os dias e horários em que pode fazer demonstração.
+3. Em **Serviços**, deixe **um serviço ativo só**, por exemplo "Demonstração do Arvan", 30 minutos, R$ 0. Desative os serviços que vieram prontos no cadastro. Na descrição, escreva como funciona a conversa (ex.: "Videochamada pelo Google Meet; mando o link 1 hora antes"): o agente usa esse texto.
+4. Em **Configurações**, pagamento online: **nada online**. A antecedência mínima e o limite de dias também valem para o agente.
+5. Anote o endereço da página de agendamento: o final dele (depois de `/agendar/`) é o **WHATSAPP_AGENT_SHOP**.
+
+**b) O WhatsApp na Meta**
+1. Entre em https://developers.facebook.com → **Meus apps** → **Criar app** → tipo **Empresa** e ligue o produto **WhatsApp**.
+2. Em **WhatsApp → Configuração da API**, adicione e confirme o seu número. Copie o **Identificador do número de telefone** (é o **WHATSAPP_PHONE_NUMBER_ID**).
+   - Atenção: um número ligado à API normalmente deixa de funcionar no app comum do WhatsApp. Se ele já está no app **WhatsApp Business**, veja se a Meta oferece manter os dois juntos (coexistência). Se não oferecer, use um número só para isso.
+3. Crie um token que não expira: **Configurações do negócio** (business.facebook.com) → **Usuários do sistema** → crie um usuário administrador → **Gerar token**, escolha o app e marque `whatsapp_business_messaging` e `whatsapp_business_management`. Esse é o **WHATSAPP_ACCESS_TOKEN**.
+4. No app, em **Configurações → Básico**, copie a **Chave secreta do app** (é o **WHATSAPP_APP_SECRET**).
+5. Invente uma senha qualquer para o **WHATSAPP_VERIFY_TOKEN** (ex.: uma frase sem espaços).
+6. Cadastre os segredos do passo (d) e publique. Depois, em **WhatsApp → Configuração**, no **Webhook**:
+   - URL de retorno: `https://SEU-ENDERECO/api/webhooks/whatsapp`
+   - Token de verificação: o mesmo **WHATSAPP_VERIFY_TOKEN**
+   - Em **Campos do webhook**, assine `messages` (e `smb_message_echoes`, se usar o app junto).
+7. Coloque o app no modo **Ao vivo** (Live). Pode ser preciso preencher a política de privacidade: use `https://SEU-ENDERECO/privacidade`.
+
+**c) A chave do Gemini**
+Entre em https://aistudio.google.com → **Get API key** → **Create API key**. Essa é a **GEMINI_API_KEY**. Tem uma faixa gratuita; para uso maior, ligue o faturamento no Google Cloud.
+
+**d) Segredos no Worker** (Settings → Variables and Secrets, como **Secret**):
+
+| Nome | Valor |
+|---|---|
+| `WHATSAPP_AGENT_SHOP` | final do link da página de agendamento das demonstrações |
+| `WHATSAPP_PHONE_NUMBER_ID` | identificador do número, na Meta |
+| `WHATSAPP_ACCESS_TOKEN` | token do usuário do sistema |
+| `WHATSAPP_APP_SECRET` | chave secreta do app |
+| `WHATSAPP_VERIFY_TOKEN` | a senha que você inventou |
+| `GEMINI_API_KEY` | chave do Gemini |
+| `GEMINI_MODEL` | opcional; padrão `gemini-2.5-flash` |
+
+As conversas ficam guardadas nas tabelas `WhatsappConversation` e `WhatsappMessage`.
+
 ---
 
 ## Rodar no seu computador (para desenvolver)
@@ -223,12 +270,15 @@ src/lib/notify.ts           envia os avisos de agendamento novo, pago e cancelad
 src/lib/rate-limit.ts       limite de tentativas (login, cadastro, agendamento)
 src/lib/cancellation.ts     regras de cancelamento pelo cliente (com testes)
 src/lib/admin.ts            administração da plataforma e links de senha nova
+src/lib/whatsapp/           agente de IA do WhatsApp: API da Meta, Gemini, agenda das demonstrações (com testes)
+src/config/whatsapp-agent.ts  o que o agente do WhatsApp sabe e como ele fala
 public/sw.js                recebe os avisos no aparelho do dono
 src/app/agendar/[slug]/     página pública de agendamento e pagamento
 src/app/painel/             painel do negócio (agenda, financeiro, cadastros, configurações)
 src/app/cliente/            conta do cliente: entrar, criar conta e "Minha conta"
 src/app/demonstracao/       página de demonstração de todas as áreas
 src/app/admin/              administração da plataforma (só para ADMIN_EMAILS)
+src/app/api/webhooks/whatsapp/  recebe as mensagens do WhatsApp (webhook da Meta)
 src/app/(legal)/            termos de uso e política de privacidade
 ```
 

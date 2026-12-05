@@ -25,7 +25,7 @@ O README.md explica o que o sistema faz e como publicar; leia antes de mudar alg
 - Banco: Neon, projeto `rough-dream-55674160`, banco `arvan`, região sa-east-1 (São Paulo).
   - Migrações são aplicadas pelo Neon MCP (`run_sql_transaction`) com o SQL de `prisma/migrations/<nome>/migration.sql`
     + um INSERT em `_prisma_migrations` (id uuid, checksum = sha256 do arquivo, migration_name, applied_steps_count 1).
-  - Já aplicadas: init, tipo_de_negocio_e_conta_de_cliente, demonstracao, piloto.
+  - Já aplicadas: init, tipo_de_negocio_e_conta_de_cliente, demonstracao, piloto. Falta: agente_whatsapp.
 
 ## Rodar e testar aqui
 - Postgres local: `service postgresql start` (para sozinho às vezes). Banco `arvan_dev`, usuário/senha `barber`.
@@ -43,6 +43,10 @@ O README.md explica o que o sistema faz e como publicar; leia antes de mudar alg
 - Sessões com `sessionVersion` (trocar senha desconecta outros aparelhos). Limite de tentativas na tabela `RateLimit`.
 - Avisos no celular: Web Push próprio em `src/lib/web-push.ts` (testado contra a biblioteca http_ece), envio com `after()`.
 - /admin só para e-mails em ADMIN_EMAILS (conta de negócio com esse e-mail). Senha esquecida = link de uso único gerado no /admin.
+- Agente de IA do WhatsApp (só o número do Breno, para vender o Arvan): webhook `/api/webhooks/whatsapp`,
+  código em `src/lib/whatsapp/`, roteiro em `src/config/whatsapp-agent.ts`. API oficial da Meta + Gemini por REST.
+  Marca demonstrações na agenda do negócio WHATSAPP_AGENT_SHOP (usa o 1º serviço ativo). Conversas nas tabelas
+  WhatsappConversation/WhatsappMessage. Resposta do Breno pelo app (smb_message_echoes) pausa o agente 12 h.
 - Demonstração em /demonstracao: um negócio por área, dados refeitos a cada 12 h, configurações e catálogo travados.
 
 ## Pendências (out/2026)

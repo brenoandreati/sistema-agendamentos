@@ -68,32 +68,36 @@ const TITLES = {
   paid: "Novo agendamento pago",
   canceled: "Cliente cancelou um horário",
   "paid-no-slot": "Pagamento recebido sem horário",
+  rescheduled: "Cliente remarcou um horário",
 };
+
+/** Avisa o dono sobre um agendamento (espera o envio terminar). */
+export async function notifyAppointment(appointmentId: string, kind: keyof typeof TITLES) {
+  try {
+    const appointment = await db.appointment.findUnique({
+      where: { id: appointmentId },
+      include: { client: true, professional: true, services: true, shop: { select: { id: true, isDemo: true, timezone: true } } },
+    });
+    if (!appointment || appointment.shop.isDemo) return;
+    const tz = appointment.shop.timezone;
+    const when = `${formatDateShort(toDateStr(appointment.startAt, tz))} às ${formatTime(appointment.startAt, tz)}`;
+    await notifyShop(appointment.shop.id, {
+      title: TITLES[kind],
+      body:
+        kind === "paid-no-slot"
+          ? `${appointment.client.name} pagou, mas o horário de ${when} não está mais livre. Devolva o valor ou remarque.`
+          : `${appointment.client.name} · ${serviceNames(appointment)}\n${when} · com ${appointment.professional.name}`,
+      url: `/painel/agendamentos/${appointment.id}`,
+      tag: appointment.id,
+    });
+  } catch (error) {
+    console.error("Falha ao avisar o negócio", error);
+  }
+}
 
 /** Avisa o dono sobre um agendamento, depois de responder ao cliente (não atrasa a tela dele). */
 export function notifyAppointmentLater(appointmentId: string, kind: keyof typeof TITLES) {
-  const task = async () => {
-    try {
-      const appointment = await db.appointment.findUnique({
-        where: { id: appointmentId },
-        include: { client: true, professional: true, services: true, shop: { select: { id: true, isDemo: true, timezone: true } } },
-      });
-      if (!appointment || appointment.shop.isDemo) return;
-      const tz = appointment.shop.timezone;
-      const when = `${formatDateShort(toDateStr(appointment.startAt, tz))} às ${formatTime(appointment.startAt, tz)}`;
-      await notifyShop(appointment.shop.id, {
-        title: TITLES[kind],
-        body:
-          kind === "paid-no-slot"
-            ? `${appointment.client.name} pagou, mas o horário de ${when} não está mais livre. Devolva o valor ou remarque.`
-            : `${appointment.client.name} · ${serviceNames(appointment)}\n${when} · com ${appointment.professional.name}`,
-        url: `/painel/agendamentos/${appointment.id}`,
-        tag: appointment.id,
-      });
-    } catch (error) {
-      console.error("Falha ao avisar o negócio", error);
-    }
-  };
+  const task = () => notifyAppointment(appointmentId, kind);
   // Fora de uma requisição (ex.: scripts), `after` não existe: envia na hora.
   try {
     after(task);

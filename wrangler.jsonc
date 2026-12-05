@@ -18,6 +18,8 @@
   //   VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY   chaves dos avisos no celular (npm run vapid)
   //   ADMIN_EMAILS     e-mails que acessam /admin, separados por vírgula
   //   SUPPORT_WHATSAPP WhatsApp do suporte da plataforma, com DDD
+  //   Agente de IA do WhatsApp (opcional, README passo 5): WHATSAPP_AGENT_SHOP, WHATSAPP_PHONE_NUMBER_ID,
+  //   WHATSAPP_ACCESS_TOKEN, WHATSAPP_APP_SECRET, WHATSAPP_VERIFY_TOKEN, GEMINI_API_KEY (e GEMINI_MODEL)
   //
   // Opcional, para o banco responder mais rápido: crie um Hyperdrive apontando para o banco e adicione
   //   "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<id do hyperdrive>" }]

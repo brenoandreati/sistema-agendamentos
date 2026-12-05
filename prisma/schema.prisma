@@ -316,3 +316,37 @@ model Payment {
   @@index([shopId, paidAt])
   @@index([appointmentId])
 }
+
+/// Quem escreveu cada mensagem da conversa no WhatsApp.
+enum WhatsappAuthor {
+  CONTACT // a pessoa que mandou mensagem
+  AGENT // o agente de IA
+  HUMAN // o dono respondendo pelo próprio app do WhatsApp
+}
+
+/// Conversa do agente de IA no WhatsApp com um número.
+model WhatsappConversation {
+  id          String    @id @default(cuid())
+  /// Número no formato do WhatsApp, só dígitos e com DDI (ex.: 5511987654321).
+  waId        String    @unique
+  name        String?
+  /// O agente fica em silêncio até essa hora (o dono assumiu a conversa).
+  pausedUntil DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  messages WhatsappMessage[]
+}
+
+model WhatsappMessage {
+  id             String               @id @default(cuid())
+  conversationId String
+  conversation   WhatsappConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  author         WhatsappAuthor
+  text           String
+  /// Id da mensagem no WhatsApp. Evita responder duas vezes à mesma mensagem.
+  waMessageId    String?              @unique
+  createdAt      DateTime             @default(now())
+
+  @@index([conversationId, createdAt])
+}
