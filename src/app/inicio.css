@@ -1,0 +1,128 @@
+/* Hallmark · shape: Split Studio · genre: modern-minimal · theme: brand · redesign: full · draw: e2e405
+ * paper: oklch(14% 0.04 265) · accent: oklch(58% 0.22 266) · display: Geist · body: Geist · hero: Counter · nav: edge-aligned · footer: letter close · signature: the four areas to pick, set as the hero's visual
+ * axes: dark/grotesk-sans/chromatic-blue · posture: Counter · contrast: pass · fold: pass · imagery: screenshots 3 (demo, playwright) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the rows share one side and one gap; the lead row gives the agenda the larger share */
+/* Hallmark · scoped: every rule sits under .inicio so the panel and the booking pages keep their own system */
+/* Hallmark · reworded "A agenda e o caixa do seu negócio no mesmo lugar" to "Agenda e caixa no mesmo lugar" · 58 names the 11-word head */
+/* Hallmark · dropped the three icon tiles (3), their words now head the product rows */
+
+[data-theme="inicio"] {
+  --color-paper: #02081a;
+  --color-paper-2: #071129;
+  --color-paper-3: #0d1938;
+  --color-ink: #f1f2f6;
+  --color-ink-2: #c9cfe2;
+  --color-muted: #8f9abd;
+  --color-rule: #19274d;
+  --color-accent: #3366ff;
+  --color-accent-hover: #4d7aff;
+  --color-accent-ink: #ffffff;
+  --color-focus: #8fb0ff;
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-title: clamp(1.5rem, 1vw + 1rem, 2rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.25rem);
+  --text-display: clamp(2.75rem, 4.2vw + 1rem, 4.75rem);
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --container: 1200px;
+  --gutter: 48px;
+  --gap-columns: 72px;
+  --section-gap: 144px;
+}
+.inicio {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.55;
+}
+@media (max-width: 60rem) {
+  .inicio { --gutter: 24px; --gap-columns: 40px; --section-gap: 96px; }
+}
+@media (max-width: 40rem) {
+  .inicio { --gutter: 16px; --section-gap: 72px; }
+}
+
+.inicio ::selection { background: color-mix(in oklab, var(--color-accent) 35%, transparent); color: var(--color-ink); }
+html:has(.inicio) { scrollbar-color: var(--color-muted) var(--color-paper); }
+.inicio :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.inicio .inicio-container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.inicio h1, .inicio h2 { margin: 0; font-family: var(--font-display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.04; overflow-wrap: break-word; min-width: 0; text-wrap: balance; color: var(--color-ink); }
+.inicio p { margin: 0; text-wrap: pretty; }
+
+/* Nav */
+.inicio-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 80px; }
+.inicio-wordmark { white-space: nowrap; display: flex; align-items: center; gap: var(--space-sm); font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; color: var(--color-ink); }
+.inicio-nav-actions { display: flex; align-items: center; gap: var(--space-xs); }
+
+/* Controls */
+.inicio-button,
+.inicio-link-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding-inline: var(--space-lg);
+  border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 600; text-decoration: none; white-space: nowrap;
+  transition: transform var(--dur, 120ms) ease-out;
+}
+.inicio-button { background: var(--color-accent); color: var(--color-accent-ink); }
+.inicio-button:hover { background: var(--color-accent-hover); }
+.inicio-link-button { color: var(--color-ink); border: 1px solid var(--color-rule); }
+.inicio-link-button:hover { border-color: var(--color-muted); }
+.inicio-button:active, .inicio-link-button:active { transform: translateY(1px); }
+
+/* Hero: the action is the visual */
+.inicio-hero {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: center;
+  min-height: calc(100svh - 80px); padding-block: var(--space-2xl);
+}
+.inicio-hero h1 { font-size: var(--text-display); max-width: 11ch; }
+.inicio .inicio-lead { margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); max-width: 30ch; }
+.inicio-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-top: var(--space-xl); }
+.inicio-choice { scroll-margin-top: var(--space-xl); }
+.inicio-choice h2 { font-size: var(--text-title); letter-spacing: -0.015em; }
+/* Cartões da escolha de área maiores aqui: são a ação e o visual da primeira tela. */
+.inicio-choice a { padding: var(--space-lg); }
+.inicio-choice p { margin-top: var(--space-xs); margin-bottom: var(--space-lg); color: var(--color-muted); font-size: var(--text-sm); }
+
+/* Product rows: text on the left, the captured screen on the right */
+.inicio-row { padding-block: calc(var(--section-gap) / 2); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: center; }
+.inicio-row--lead { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.inicio-row h2 { font-size: var(--text-section); max-width: 12ch; }
+.inicio-row p { margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); max-width: 34ch; }
+.inicio-shot { border-radius: var(--radius-card); overflow: hidden; box-shadow: inset 0 0 0 1px var(--color-rule); background: var(--color-paper-2); }
+.inicio-shot img { display: block; width: 100%; height: auto; }
+.inicio-shot--phone { justify-self: center; width: min(100%, 360px); }
+
+/* Close: the hero's action again */
+.inicio-close {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg);
+  padding: var(--space-2xl) 0; border-top: 1px solid var(--color-rule);
+}
+.inicio-close-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.inicio-close h2 { font-size: var(--text-section); max-width: 16ch; }
+
+/* Footer: letter close */
+.inicio-footer { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-lg); padding-block: var(--space-2xl) var(--space-xl); border-top: 1px solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); }
+.inicio-footer nav { display: flex; gap: var(--space-lg); }
+.inicio-footer a { color: var(--color-muted); text-decoration: none; padding-block: var(--space-xs); }
+.inicio-footer a:hover { color: var(--color-ink); text-decoration: underline; }
+
+@media (max-width: 60rem) {
+  .inicio-hero, .inicio-row, .inicio-row--lead { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .inicio-hero { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
+}
+@media (max-width: 40rem) {
+  .inicio-nav-actions .inicio-button { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inicio-button, .inicio-link-button { transition: none; }
+}

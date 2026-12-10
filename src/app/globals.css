@@ -148,6 +148,11 @@
   --radius-button: var(--niche-button-radius, 0.5rem);
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background: var(--bg);
   color: var(--fg);
