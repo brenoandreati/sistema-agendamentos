@@ -98,3 +98,8 @@ export function durationLabel(minutes: number): string {
 export function addNote(notes: string | null, note: string) {
   return [notes, note].filter(Boolean).join("\n");
 }
+
+/** "1 agendamento", "3 agendamentos". */
+export function plural(n: number, one: string, many: string) {
+  return `${n} ${n === 1 ? one : many}`;
+}

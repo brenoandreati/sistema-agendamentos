@@ -7,7 +7,7 @@ import { Check, CircleUserRound, Users } from "lucide-react";
 import { CustomerAuthForms } from "@/components/customer-auth";
 import { Alert } from "@/components/forms";
 import { Button, Card, Checkbox, cn, Field, Input, Textarea } from "@/components/ui";
-import { durationLabel, formatPhone } from "@/lib/format";
+import { durationLabel, formatPhone, plural } from "@/lib/format";
 import { formatMoney } from "@/lib/money";
 import { onlineAmountCents } from "@/lib/pricing";
 import { formatDateLong, minutesToHHMM } from "@/lib/time";
@@ -425,7 +425,7 @@ export function BookingFlow({
             <div className="min-w-0 flex-1">
               <p className="font-semibold tabular-nums">{formatMoney(total)}</p>
               <p className="truncate text-xs text-muted">
-                {chosen.length} serviço(s) · {durationLabel(duration)}
+                {plural(chosen.length, "serviço", "serviços")} · {durationLabel(duration)}
               </p>
             </div>
             {stepIndex > 0 && (

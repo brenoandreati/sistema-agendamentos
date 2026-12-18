@@ -7,6 +7,7 @@ import { MonthCalendar } from "@/components/month-calendar";
 import { Card, EmptyState, LinkButton, PageHeader } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { plural } from "@/lib/format";
 import { formatMoney } from "@/lib/money";
 import { appointmentInclude, paidCents, serviceNames } from "@/lib/queries";
 import { expireStaleHolds } from "@/lib/scheduling";
@@ -105,7 +106,7 @@ export default async function AgendaPage({ searchParams }: PageProps<"/painel/ag
         title={formatDateLong(date)}
         description={
           <>
-            {active.length} agendamento(s) · previsto {formatMoney(expected)} · recebido {formatMoney(received)}
+            {plural(active.length, "agendamento", "agendamentos")} · previsto {formatMoney(expected)} · recebido {formatMoney(received)}
           </>
         }
         actions={
@@ -121,7 +122,10 @@ export default async function AgendaPage({ searchParams }: PageProps<"/painel/ag
       />
       {Number(query.aviso) > 0 && (
         <p className="mb-4 rounded-control border border-amber-500/40 bg-amber-500/10 p-3 text-sm" role="status">
-          Horário bloqueado. {Number(query.aviso)} agendamento(s) que já estavam marcados nesse período continuam na agenda:
+          Horário bloqueado.{" "}
+          {Number(query.aviso) === 1
+            ? "1 agendamento que já estava marcado nesse período continua na agenda:"
+            : `${Number(query.aviso)} agendamentos que já estavam marcados nesse período continuam na agenda:`}{" "}
           remarque ou cancele se precisar.
         </p>
       )}

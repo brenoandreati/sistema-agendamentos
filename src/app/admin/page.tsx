@@ -7,7 +7,7 @@ import { BRAND } from "@/config/brand";
 import { NICHES } from "@/config/niches";
 import { requireAdmin } from "@/lib/admin";
 import { db } from "@/lib/db";
-import { formatPhone, whatsappLink } from "@/lib/format";
+import { formatPhone, plural, whatsappLink } from "@/lib/format";
 import { formatDateNumeric, toDateStr } from "@/lib/time";
 import { ResetLinkButton } from "./reset-link-button";
 
@@ -91,17 +91,17 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-center gap-2 font-medium">
                       {shop.name}
-                      <Badge>{NICHES[shop.niche].choice.replace(/^Sou /, "")}</Badge>
+                      <Badge>{NICHES[shop.niche].choice}</Badge>
                       {shop.mpAccessToken ? <Badge tone="success">Mercado Pago</Badge> : <Badge>Paga no local</Badge>}
-                      {devices > 0 && <Badge tone="info">Avisos em {devices} aparelho(s)</Badge>}
+                      {devices > 0 && <Badge tone="info">Avisos em {plural(devices, "aparelho", "aparelhos")}</Badge>}
                     </p>
                     <p className="text-sm text-muted">
                       {owner?.name} · {owner?.email}
                       {shop.phone ? ` · ${formatPhone(shop.phone)}` : ""}
                     </p>
                     <p className="text-sm text-muted">
-                      Desde {day(shop.createdAt)} · {shop._count.professionals} profissional(is) · {shop._count.clients} cliente(s) ·{" "}
-                      {shop._count.appointments} agendamento(s), {weeklyBy.get(shop.id) ?? 0} na semana
+                      Desde {day(shop.createdAt)} · {plural(shop._count.professionals, "profissional", "profissionais")} · {plural(shop._count.clients, "cliente", "clientes")} ·{" "}
+                      {plural(shop._count.appointments, "agendamento", "agendamentos")}, {weeklyBy.get(shop.id) ?? 0} na semana
                       {last ? ` · último em ${day(last)}` : " · nenhum ainda"}
                     </p>
                   </div>

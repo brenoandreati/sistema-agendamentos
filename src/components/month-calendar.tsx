@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { addMonths, formatMonth, monthGrid } from "@/lib/time";
+import { plural } from "@/lib/format";
 import { buttonClass, cn } from "./ui";
 
 const WEEKDAYS = ["D", "S", "T", "Q", "Q", "S", "S"];
@@ -64,8 +65,8 @@ export function MonthCalendar({
               href={dayHref(date)}
               prefetch={false}
               aria-current={isSelected ? "date" : undefined}
-              aria-label={`${Number(date.slice(8))} de ${label}: ${count ? `${count} agendamento(s)` : "sem agendamentos"}`}
-              title={count ? `${count} agendamento(s)` : undefined}
+              aria-label={`${Number(date.slice(8))} de ${label}: ${count ? plural(count, "agendamento", "agendamentos") : "sem agendamentos"}`}
+              title={count ? plural(count, "agendamento", "agendamentos") : undefined}
               className={cn(
                 "mx-auto flex h-10 w-10 flex-col items-center justify-center rounded-control text-sm tabular-nums transition",
                 isSelected

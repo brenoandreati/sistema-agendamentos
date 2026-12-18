@@ -23,7 +23,7 @@ type NicheConfig = {
 export const NICHES: Record<Niche, NicheConfig> = {
   BARBER: {
     slug: "barbeiro",
-    choice: "Sou barbeiro",
+    choice: "Barbearia",
     description: "Corte, barba e acabamento",
     icon: Scissors,
     color: "#b45309",
@@ -38,7 +38,7 @@ export const NICHES: Record<Niche, NicheConfig> = {
   },
   HAIR: {
     slug: "cabeleireira",
-    choice: "Sou cabeleireira",
+    choice: "Salão de beleza",
     description: "Corte, escova, coloração e tratamentos",
     icon: Sparkles,
     color: "#be185d",
@@ -54,7 +54,7 @@ export const NICHES: Record<Niche, NicheConfig> = {
   },
   NAILS: {
     slug: "nail-designer",
-    choice: "Sou nail designer",
+    choice: "Nail designer",
     description: "Manicure, pedicure, gel e alongamento",
     icon: Paintbrush,
     color: "#a21caf",
@@ -70,8 +70,8 @@ export const NICHES: Record<Niche, NicheConfig> = {
   },
   OTHER: {
     slug: "outra-area",
-    choice: "Outra área",
-    description: "Estética, cílios, sobrancelha, maquiagem e mais",
+    choice: "Estética e outras áreas",
+    description: "Cílios, sobrancelha, maquiagem, limpeza de pele e mais",
     icon: Flower2,
     color: "#0f766e",
     namePlaceholder: "Ex.: Espaço Bella",

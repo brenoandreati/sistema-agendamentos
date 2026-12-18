@@ -4,7 +4,7 @@ import { Plus, Search } from "lucide-react";
 import { Card, EmptyState, Input, LinkButton, PageHeader } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { formatPhone, onlyDigits } from "@/lib/format";
+import { formatPhone, onlyDigits, plural } from "@/lib/format";
 import { formatMoney } from "@/lib/money";
 import { formatDateNumeric, toDateStr } from "@/lib/time";
 
@@ -79,7 +79,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/painel/c
                 <div className="text-right text-sm">
                   <p className="font-medium tabular-nums">{formatMoney(spentBy.get(client.id) ?? 0)}</p>
                   <p className="text-muted">
-                    {visit ? `${visit._count} visita(s) · última ${formatDateNumeric(toDateStr(visit._max.startAt!, shop.timezone))}` : "Sem visitas"}
+                    {visit ? `${plural(visit._count, "visita", "visitas")} · última ${formatDateNumeric(toDateStr(visit._max.startAt!, shop.timezone))}` : "Sem visitas"}
                   </p>
                 </div>
               </Link>

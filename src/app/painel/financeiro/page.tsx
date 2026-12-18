@@ -7,7 +7,7 @@ import { RevenueChart } from "@/components/revenue-chart";
 import { buttonClass, Card, cn, EmptyState, LinkButton, PageHeader, Stat } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { getFinanceReport } from "@/lib/finance";
-import { PAYMENT_METHOD } from "@/lib/format";
+import { PAYMENT_METHOD, plural } from "@/lib/format";
 import { formatMoney } from "@/lib/money";
 import { isPeriod, PERIODS, type Period } from "@/lib/period";
 import { serviceNames } from "@/lib/queries";
@@ -95,11 +95,11 @@ export default async function FinancePage({ searchParams }: PageProps<"/painel/f
               : `Online ${formatMoney(report.online)}`
           }
         />
-        <Stat label="A receber" value={formatMoney(report.toReceive)} hint={`${report.unpaid.length} atendimento(s) já realizado(s) sem pagamento completo`} />
+        <Stat label="A receber" value={formatMoney(report.toReceive)} hint={`${plural(report.unpaid.length, "atendimento já realizado", "atendimentos já realizados")} sem pagamento completo`} />
         <Stat
           label="Atendimentos"
           value={report.appointmentsCount}
-          hint={`${report.completedCount} concluído(s)${report.noShows ? ` · ${report.noShows} falta(s)` : ""}`}
+          hint={`${plural(report.completedCount, "concluído", "concluídos")}${report.noShows ? ` · ${plural(report.noShows, "falta", "faltas")}` : ""}`}
         />
         <Stat label="Ticket médio" value={formatMoney(report.averageTicket)} hint="Valor médio por atendimento concluído" />
       </div>
