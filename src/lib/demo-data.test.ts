@@ -68,5 +68,8 @@ test("pagamentos da demonstração seguem a forma de cobrança", () => {
       if (a.status === "CANCELED") assert.equal(paid, 0);
     }
     assert.ok(payments.every((p) => new Date(p.paidAt!) <= new Date("2026-10-21T15:00:00.000Z") || p.channel === "IN_PERSON"));
+    // Pagamentos online não podem cair todos no mesmo minuto (o financeiro da demonstração ficava estranho).
+    const online = payments.filter((p) => p.channel === "ONLINE").map((p) => new Date(p.paidAt!).getTime());
+    assert.ok(new Set(online).size >= online.length * 0.99);
   }
 });

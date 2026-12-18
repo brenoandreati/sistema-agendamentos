@@ -21,7 +21,7 @@ export default async function SignInPage() {
         <Field label="Senha">
           <Input name="password" type="password" autoComplete="current-password" required />
         </Field>
-        <SubmitButton pendingText="Entrando...">Entrar</SubmitButton>
+        <SubmitButton pendingText="Entrando…">Entrar</SubmitButton>
       </ActionForm>
       <p className="mt-4 text-center text-sm">
         <Link href="/esqueci-senha" className="text-muted hover:text-fg hover:underline">

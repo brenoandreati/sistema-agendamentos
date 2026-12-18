@@ -87,7 +87,7 @@ export function BookingFlow({
     services
       .filter((s) => p.serviceIds.includes(s.id))
       .map((s) => s.name)
-      .join(" · ");
+      .join(", ");
 
   const goTo = (target: Step) => setStepIndex(steps.indexOf(target));
 
@@ -298,7 +298,7 @@ export function BookingFlow({
           </div>
 
           {!date && <p className="text-sm text-muted">Escolha um dia para ver os horários livres.</p>}
-          {date && slots === null && <p className="text-sm text-muted">Buscando horários...</p>}
+          {date && slots === null && <p className="text-sm text-muted">Buscando horários…</p>}
           {date && slots?.length === 0 && <p className="text-sm text-muted">Não há horários livres nesse dia. Tente outro dia.</p>}
           {periods.map((period) => (
             <div key={period.label} className="mb-4">
@@ -331,8 +331,8 @@ export function BookingFlow({
               {formatDateLong(date)} às {minutesToHHMM(time)}
             </p>
             <p className="text-muted">
-              {chosen.map((s) => s.name).join(" + ")} · {durationLabel(duration)}
-              {professional ? ` · com ${professional.name}` : ""}
+              {chosen.map((s) => s.name).join(" + ")}, {durationLabel(duration)}
+              {professional ? `, com ${professional.name}` : ""}
             </p>
           </Card>
           {customer ? (
@@ -341,7 +341,7 @@ export function BookingFlow({
               <div className="min-w-0 flex-1 text-sm">
                 <p className="font-medium">Agendando como {customer.name}</p>
                 <p className="truncate text-muted">
-                  {customer.email} · {formatPhone(customer.phone)}
+                  {customer.email}, {formatPhone(customer.phone)}
                 </p>
               </div>
               <Button
@@ -425,7 +425,7 @@ export function BookingFlow({
             <div className="min-w-0 flex-1">
               <p className="font-semibold tabular-nums">{formatMoney(total)}</p>
               <p className="truncate text-xs text-muted">
-                {plural(chosen.length, "serviço", "serviços")} · {durationLabel(duration)}
+                {plural(chosen.length, "serviço", "serviços")}, {durationLabel(duration)}
               </p>
             </div>
             {stepIndex > 0 && (
@@ -440,7 +440,7 @@ export function BookingFlow({
             )}
             {step === "details" && (
               <Button type="button" onClick={submit} disabled={submitting || !canSubmit}>
-                {submitting ? "Aguarde..." : payNow > 0 ? `Pagar ${formatMoney(payNow)}` : "Confirmar agendamento"}
+                {submitting ? "Aguarde…" : payNow > 0 ? `Pagar ${formatMoney(payNow)}` : "Confirmar agendamento"}
               </Button>
             )}
           </div>

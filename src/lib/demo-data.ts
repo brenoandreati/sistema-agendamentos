@@ -95,7 +95,10 @@ export function buildDemoAgenda(input: Input) {
           if (status !== "CANCELED") {
             const upfront = online ? onlineAmountCents(input, service.priceCents) : 0;
             if (upfront > 0) {
-              const hoursBefore = 1 + random() * 72;
+              // Antecedência de até 7 dias; horário futuro só existe se já foi marcado antes de agora.
+              const untilStart = (startAt.getTime() - now.getTime()) / 3_600_000 + 0.1;
+              let hoursBefore = 1 + random() * 167;
+              if (hoursBefore < untilStart) hoursBefore = untilStart + random() * Math.max(24, 168 - untilStart);
               payments.push({
                 shopId,
                 appointmentId: id,
@@ -105,7 +108,7 @@ export function buildDemoAgenda(input: Input) {
                 channel: "ONLINE",
                 provider: "demo",
                 status: "APPROVED",
-                paidAt: new Date(Math.min(now.getTime() - 5 * 60_000, startAt.getTime() - hoursBefore * 3_600_000)),
+                paidAt: new Date(startAt.getTime() - hoursBefore * 3_600_000),
               });
             }
             // Uns poucos ficam sem pagar o restante, para aparecer no "falta receber".

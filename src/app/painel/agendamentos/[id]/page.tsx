@@ -58,7 +58,7 @@ export default async function AppointmentPage({ params }: PageProps<"/painel/age
         title={appointment.client.name}
         description={
           <>
-            {formatDateLong(date)}, {formatTime(appointment.startAt, tz)}–{formatTime(appointment.endAt, tz)} · {appointment.professional.name}
+            {formatDateLong(date)}, {formatTime(appointment.startAt, tz)} às {formatTime(appointment.endAt, tz)}, {appointment.professional.name}
           </>
         }
         back={{ href: `/painel/agenda?data=${date}`, label: "Agenda" }}
@@ -83,7 +83,7 @@ export default async function AppointmentPage({ params }: PageProps<"/painel/age
               {appointment.services.map((s) => (
                 <li key={s.id} className="flex justify-between py-2 text-sm">
                   <span>
-                    {s.name} <span className="text-muted">· {durationLabel(s.durationMin)}</span>
+                    {s.name} <span className="text-muted">({durationLabel(s.durationMin)})</span>
                   </span>
                   <span className="tabular-nums">{formatMoney(s.priceCents)}</span>
                 </li>
@@ -120,11 +120,11 @@ export default async function AppointmentPage({ params }: PageProps<"/painel/age
                   <div className="min-w-0 flex-1">
                     <p className="font-medium">
                       {p.method ? PAYMENT_METHOD[p.method] : "Pagamento online"}{" "}
-                      <span className="font-normal text-muted">· {p.channel === "ONLINE" ? "online" : "presencial"}</span>
+                      <span className="font-normal text-muted">({p.channel === "ONLINE" ? "online" : "presencial"})</span>
                     </p>
                     <p className="text-muted">
                       {p.paidAt ? `Pago em ${formatDateNumeric(toDateStr(p.paidAt, tz))} às ${formatTime(p.paidAt, tz)}` : `Criado às ${formatTime(p.createdAt, tz)}`}
-                      {p.provider === "demo" && " · demonstração"}
+                      {p.provider === "demo" && ", demonstração"}
                     </p>
                   </div>
                   <Badge tone={PAYMENT_STATUS[p.status].tone}>{PAYMENT_STATUS[p.status].label}</Badge>

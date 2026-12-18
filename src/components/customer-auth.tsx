@@ -77,7 +77,7 @@ export function CustomerAuthForms({ onDone }: { onDone: (customer: CustomerProfi
           </Link>
         )}
         <Button type="submit" variant="secondary" disabled={pending}>
-          {pending ? "Aguarde..." : tab === "entrar" ? "Entrar" : "Criar minha conta"}
+          {pending ? "Aguarde…" : tab === "entrar" ? "Entrar" : "Criar minha conta"}
         </Button>
       </form>
     </div>

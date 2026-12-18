@@ -38,7 +38,7 @@ export default async function SignUpPage({ searchParams }: PageProps<"/cadastro"
           <div className="min-w-0 flex-1">
             <h1 className="text-lg font-semibold">Criar conta</h1>
             <p className="text-sm text-muted">
-              {config.choice} ·{" "}
+              {config.choice},{" "}
               <Link href="/cadastro" className="text-brand hover:underline">
                 trocar
               </Link>
@@ -66,7 +66,7 @@ export default async function SignUpPage({ searchParams }: PageProps<"/cadastro"
             <Input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={200} required />
           </Field>
           <TermsCheckbox />
-          <SubmitButton pendingText="Criando...">Criar conta</SubmitButton>
+          <SubmitButton pendingText="Criando…">Criar conta</SubmitButton>
         </ActionForm>
       </Card>
       <LoginLink />

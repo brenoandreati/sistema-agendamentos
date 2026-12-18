@@ -50,7 +50,7 @@ export default async function IncomePage({ searchParams }: PageProps<"/painel/fi
                 <option value="">Sem cliente</option>
                 {clients.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.name} · {formatPhone(c.phone)}
+                    {c.name}, {formatPhone(c.phone)}
                   </option>
                 ))}
               </Select>

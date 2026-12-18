@@ -99,7 +99,7 @@ export default async function FinancePage({ searchParams }: PageProps<"/painel/f
         <Stat
           label="Atendimentos"
           value={report.appointmentsCount}
-          hint={`${plural(report.completedCount, "concluído", "concluídos")}${report.noShows ? ` · ${plural(report.noShows, "falta", "faltas")}` : ""}`}
+          hint={`${plural(report.completedCount, "concluído", "concluídos")}${report.noShows ? `, ${plural(report.noShows, "falta", "faltas")}` : ""}`}
         />
         <Stat label="Ticket médio" value={formatMoney(report.averageTicket)} hint="Valor médio por atendimento concluído" />
       </div>
@@ -130,7 +130,7 @@ export default async function FinancePage({ searchParams }: PageProps<"/painel/f
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-medium">{p.client?.name ?? "Sem cliente"}</p>
                       <p className="truncate text-sm text-muted">
-                        {label} · {p.method ? PAYMENT_METHOD[p.method] : "Online"} · {p.channel === "ONLINE" ? "online" : "presencial"}
+                        {label}, {p.method ? PAYMENT_METHOD[p.method] : "Online"}, {p.channel === "ONLINE" ? "online" : "presencial"}
                       </p>
                     </div>
                     <p className="font-semibold tabular-nums">{formatMoney(p.amountCents)}</p>
@@ -173,7 +173,7 @@ export default async function FinancePage({ searchParams }: PageProps<"/painel/f
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium">{a.client.name}</p>
                     <p className="truncate text-sm text-muted">
-                      {serviceNames(a)} · {a.professional.name}
+                      {serviceNames(a)}, {a.professional.name}
                     </p>
                   </div>
                   <div className="text-right">

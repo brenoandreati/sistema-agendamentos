@@ -46,23 +46,22 @@ export default function DemoPage() {
                 className="overflow-hidden rounded-card border border-line bg-surface"
               >
                 <div className="relative overflow-hidden bg-linear-to-br from-hero-from to-hero-to p-5 text-white">
-                  <config.icon className="pointer-events-none absolute -right-4 -bottom-8 size-32 opacity-15" aria-hidden />
                   <p className="text-sm text-white/80">{demo.area}</p>
                   <h2 className="mt-0.5 font-display text-2xl font-semibold tracking-tight">{demo.name}</h2>
                   <p className="mt-1 text-sm text-white/85">{demo.highlight}</p>
                 </div>
                 <div className="flex flex-col gap-4 p-5">
-                  <p className="text-sm text-muted">{demo.services.map((s) => s.name).join(" · ")}</p>
+                  <p className="text-sm text-muted">{demo.services.map((s) => s.name).join(", ")}</p>
                   <div className="flex flex-wrap gap-2">
                     <form action={enterDemoPanel}>
                       <input type="hidden" name="niche" value={niche} />
-                      <SubmitButton pendingText="Abrindo...">
+                      <SubmitButton pendingText="Abrindo…">
                         <LayoutDashboard className="size-4" aria-hidden /> Abrir painel
                       </SubmitButton>
                     </form>
                     <form action={openDemoBooking}>
                       <input type="hidden" name="niche" value={niche} />
-                      <SubmitButton variant="secondary" pendingText="Abrindo...">
+                      <SubmitButton variant="secondary" pendingText="Abrindo…">
                         <CalendarDays className="size-4" aria-hidden /> Página de agendamento
                       </SubmitButton>
                     </form>

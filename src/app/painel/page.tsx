@@ -81,7 +81,6 @@ export default async function DashboardPage() {
   return (
     <>
       <section className="relative mb-6 overflow-hidden rounded-card bg-linear-to-br from-hero-from to-hero-to p-6 text-white md:p-8">
-        <niche.icon className="pointer-events-none absolute -right-6 -bottom-10 size-48 opacity-15 md:right-6" aria-hidden />
         <p className="text-sm text-white/80">{formatDateLong(today)}</p>
         <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight lining-nums md:text-4xl">Olá, {firstName}!</h1>
         <p className="mt-2 max-w-md text-white/85">{niche.welcome}</p>

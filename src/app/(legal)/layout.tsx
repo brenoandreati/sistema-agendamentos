@@ -14,7 +14,7 @@ export default function LegalLayout({ children }: { children: ReactNode }) {
         <Link href="/" className="mb-8 flex items-center gap-2.5 text-lg font-semibold tracking-tight">
           <AppMark /> {BRAND.name}
         </Link>
-        <article className="flex flex-col gap-4 pb-16 text-[15px] leading-relaxed text-fg/90 [&_h1]:text-3xl [&_h1]:font-semibold [&_h1]:tracking-tight [&_h2]:mt-4 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-fg [&_li]:ml-5 [&_li]:list-disc [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-1">
+        <article className="flex flex-col gap-4 pb-16 text-[15px] leading-relaxed text-fg/90 [&_h1]:text-3xl [&_h1]:text-balance [&_h1]:break-words [&_h1]:font-semibold [&_h1]:tracking-tight [&_h2]:mt-4 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-fg [&_li]:ml-5 [&_li]:list-disc [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-1">
           {children}
         </article>
       </div>

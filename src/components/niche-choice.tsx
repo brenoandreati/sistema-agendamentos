@@ -24,7 +24,7 @@ export function NicheChoice({ singleColumn = false }: { singleColumn?: boolean }
               <span className="sr-only">, </span>
               <span className="block text-sm text-muted">{config.description}</span>
             </span>
-            <ChevronRight className="size-5 text-muted transition group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden />
+            <ChevronRight className="size-5 text-muted transition group-hover:text-brand motion-safe:group-hover:translate-x-0.5" aria-hidden />
           </Link>
         );
       })}

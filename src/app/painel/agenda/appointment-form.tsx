@@ -163,7 +163,7 @@ export function AppointmentForm({
         </div>
         {chosen.length > 0 && (
           <p className="mt-3 text-sm text-muted">
-            Total: <b className="text-fg">{formatMoney(total)}</b> · {durationLabel(duration)}
+            Total: <b className="text-fg">{formatMoney(total)}</b>, {durationLabel(duration)}
           </p>
         )}
       </Card>

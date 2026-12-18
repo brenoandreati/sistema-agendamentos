@@ -35,7 +35,7 @@ export const DEMO_SHOPS: Record<Niche, DemoConfig> = {
     instagram: "navalhadeouro",
     paymentMode: "FULL",
     depositPercent: 30,
-    highlight: "3 barbeiros · cliente paga tudo online ao agendar",
+    highlight: "3 barbeiros, cliente paga tudo online ao agendar",
     services: [
       { name: "Corte", description: "Máquina e tesoura, com lavagem.", durationMin: 30, priceCents: 4500 },
       { name: "Barba", description: "Toalha quente e navalha.", durationMin: 30, priceCents: 3500 },
@@ -73,7 +73,7 @@ export const DEMO_SHOPS: Record<Niche, DemoConfig> = {
     instagram: "studiobellahair",
     paymentMode: "DEPOSIT",
     depositPercent: 30,
-    highlight: "2 profissionais · cliente paga um sinal de 30% online",
+    highlight: "2 profissionais, cliente paga um sinal de 30% online",
     services: [
       { name: "Corte feminino", description: "Com lavagem e finalização.", durationMin: 60, priceCents: 8000 },
       { name: "Escova", durationMin: 45, priceCents: 5000 },
@@ -110,7 +110,7 @@ export const DEMO_SHOPS: Record<Niche, DemoConfig> = {
     instagram: "bianailsstudio",
     paymentMode: "FULL",
     depositPercent: 30,
-    highlight: "2 nail designers · cliente paga tudo online ao agendar",
+    highlight: "2 nail designers, cliente paga tudo online ao agendar",
     services: [
       { name: "Manicure", durationMin: 45, priceCents: 3500 },
       { name: "Pedicure", durationMin: 45, priceCents: 4000 },
@@ -148,7 +148,7 @@ export const DEMO_SHOPS: Record<Niche, DemoConfig> = {
     instagram: "espacolumi",
     paymentMode: "NONE",
     depositPercent: 30,
-    highlight: "1 profissional · cliente paga no local",
+    highlight: "1 profissional, cliente paga no local",
     services: [
       { name: "Design de sobrancelha", durationMin: 30, priceCents: 4500 },
       { name: "Design com henna", durationMin: 45, priceCents: 6000 },

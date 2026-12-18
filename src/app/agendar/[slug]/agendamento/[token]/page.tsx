@@ -56,7 +56,7 @@ export default async function BookingStatusPage({ params, searchParams }: PagePr
         <div className="flex flex-col items-center gap-1 text-center">
           <ActionForm action={cancelByCustomer} confirm="Cancelar este agendamento? O horário fica livre para outra pessoa.">
             <input type="hidden" name="token" value={appointment.publicToken} />
-            <SubmitButton variant="ghost" size="sm" pendingText="Cancelando...">
+            <SubmitButton variant="ghost" size="sm" pendingText="Cancelando…">
               Cancelar agendamento
             </SubmitButton>
           </ActionForm>
@@ -77,7 +77,7 @@ export default async function BookingStatusPage({ params, searchParams }: PagePr
           {formatDateLong(date)} às {formatTime(appointment.startAt, tz)}
         </p>
         <p className="text-sm text-muted">
-          {services} · com {appointment.professional.name}
+          {services}, com {appointment.professional.name}
         </p>
       </div>
       <div className="flex justify-between p-4 text-sm">

@@ -127,6 +127,8 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-line: var(--line);
+  /* Borda de campo com contraste de pelo menos 3:1 sobre o fundo */
+  --color-field: color-mix(in srgb, var(--muted) 75%, var(--surface));
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-brand: var(--brand);
@@ -158,6 +160,13 @@ body {
   color: var(--fg);
 }
 
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
 /*
  * Páginas da própria Arvan (início, entrar, cadastro, demonstração e conta do cliente):
  * o azul-marinho e o azul da logo, sempre no escuro.
@@ -175,8 +184,13 @@ body {
   background: var(--bg);
   color: var(--fg);
 }
+/* O body fica fora de .theme-arvan, por isso a cor vai escrita aqui */
 body:has(.theme-arvan) {
   background: #02081a;
+}
+/* Azul da marca clareado para texto: o azul cheio fica abaixo de 4,5:1 no azul-marinho */
+.theme-arvan .text-brand {
+  color: #7d9bff;
 }
 .theme-arvan input[type="date"]::-webkit-calendar-picker-indicator,
 .theme-arvan input[type="time"]::-webkit-calendar-picker-indicator {

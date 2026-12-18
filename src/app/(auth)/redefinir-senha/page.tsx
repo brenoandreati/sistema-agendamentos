@@ -40,7 +40,7 @@ export default async function ResetPasswordPage({ searchParams }: PageProps<"/re
         <Field label="Repita a senha nova">
           <Input name="confirm" type="password" autoComplete="new-password" minLength={8} maxLength={200} required />
         </Field>
-        <SubmitButton pendingText="Salvando...">Salvar senha e entrar</SubmitButton>
+        <SubmitButton pendingText="Salvando…">Salvar senha e entrar</SubmitButton>
       </ActionForm>
     </Card>
   );

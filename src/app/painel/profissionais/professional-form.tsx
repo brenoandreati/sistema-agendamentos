@@ -82,7 +82,7 @@ export function ProfessionalForm({
                   name="serviceIds"
                   value={s.id}
                   label={s.name}
-                  hint={`${durationLabel(s.durationMin)} · ${formatMoney(s.priceCents)}`}
+                  hint={`${durationLabel(s.durationMin)}, ${formatMoney(s.priceCents)}`}
                   defaultChecked={assigned.has(s.id)}
                 />
               ))}
@@ -124,7 +124,7 @@ export function ProfessionalForm({
       {professional && (
         <ActionForm action={deleteProfessional} confirm="Remover este profissional? Se ele já tiver agendamentos, será apenas desativado.">
           <input type="hidden" name="id" value={professional.id} />
-          <SubmitButton variant="danger" size="sm" pendingText="Removendo...">
+          <SubmitButton variant="danger" size="sm" pendingText="Removendo…">
             Remover profissional
           </SubmitButton>
         </ActionForm>

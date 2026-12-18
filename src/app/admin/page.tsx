@@ -64,7 +64,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6">
         <header className="flex items-center justify-between">
           <span className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
-            <AppMark /> {BRAND.name} · Administração
+            <AppMark /> {BRAND.name}: Administração
           </span>
           <Link href="/painel" className={buttonClass("ghost", "sm")}>
             Meu painel
@@ -96,13 +96,13 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
                       {devices > 0 && <Badge tone="info">Avisos em {plural(devices, "aparelho", "aparelhos")}</Badge>}
                     </p>
                     <p className="text-sm text-muted">
-                      {owner?.name} · {owner?.email}
-                      {shop.phone ? ` · ${formatPhone(shop.phone)}` : ""}
+                      {owner?.name}, {owner?.email}
+                      {shop.phone ? `, ${formatPhone(shop.phone)}` : ""}
                     </p>
                     <p className="text-sm text-muted">
-                      Desde {day(shop.createdAt)} · {plural(shop._count.professionals, "profissional", "profissionais")} · {plural(shop._count.clients, "cliente", "clientes")} ·{" "}
+                      Desde {day(shop.createdAt)}, {plural(shop._count.professionals, "profissional", "profissionais")}, {plural(shop._count.clients, "cliente", "clientes")},{" "}
                       {plural(shop._count.appointments, "agendamento", "agendamentos")}, {weeklyBy.get(shop.id) ?? 0} na semana
-                      {last ? ` · último em ${day(last)}` : " · nenhum ainda"}
+                      {last ? `, último em ${day(last)}` : ", nenhum ainda"}
                     </p>
                   </div>
                   <div className="flex flex-wrap items-start gap-2">
@@ -136,7 +136,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
               (customer ? (
                 <div className="mt-4 flex flex-wrap items-center gap-3">
                   <p className="text-sm">
-                    <b>{customer.name}</b> · {formatPhone(customer.phone)}
+                    <b>{customer.name}</b>, {formatPhone(customer.phone)}
                   </p>
                   <ResetLinkButton target={{ customerId: customer.id }} phone={customer.phone} name={customer.name} />
                 </div>

@@ -109,7 +109,7 @@ export function PushToggle({ publicKey }: { publicKey: string | null }) {
       {state === "off" && (
         <div>
           <Button type="button" size="sm" onClick={enable} disabled={pending}>
-            {pending ? "Ligando..." : "Ligar avisos neste aparelho"}
+            {pending ? "Ligando…" : "Ligar avisos neste aparelho"}
           </Button>
         </div>
       )}

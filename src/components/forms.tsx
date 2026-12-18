@@ -52,7 +52,7 @@ export function SubmitButton({ children, pendingText, ...props }: ComponentProps
   const pending = contextPending || formPending;
   return (
     <Button type="submit" disabled={pending || props.disabled} {...props}>
-      {pending ? (pendingText ?? "Salvando...") : children}
+      {pending ? (pendingText ?? "Salvando…") : children}
     </Button>
   );
 }

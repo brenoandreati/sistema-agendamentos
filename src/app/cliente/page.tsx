@@ -65,7 +65,7 @@ export default async function CustomerPage({ searchParams }: PageProps<"/cliente
       {back && <BackLink href={back} />}
       <PageHeader
         title={`Olá, ${customer.name.split(" ")[0]}!`}
-        description={`${customer.email} · ${formatPhone(customer.phone)}`}
+        description={`${customer.email}, ${formatPhone(customer.phone)}`}
         actions={
           <form action={signOut}>
             <button className="flex items-center gap-2 text-sm text-muted hover:text-fg">
@@ -129,7 +129,7 @@ function Row({ appointment: a }: { appointment: Item }) {
           {formatDateShort(toDateStr(a.startAt, a.shop.timezone))} às {formatTime(a.startAt, a.shop.timezone)}
         </p>
         <p className="truncate text-sm text-muted">
-          {a.services.map((s) => s.name).join(" + ")} · {a.professional.name}
+          {a.services.map((s) => s.name).join(" + ")}, {a.professional.name}
         </p>
       </div>
       <Badge tone={status.tone}>{status.label}</Badge>

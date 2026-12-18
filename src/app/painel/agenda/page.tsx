@@ -7,7 +7,7 @@ import { MonthCalendar } from "@/components/month-calendar";
 import { Card, EmptyState, LinkButton, PageHeader } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { plural } from "@/lib/format";
+import { paymentSituation, plural } from "@/lib/format";
 import { formatMoney } from "@/lib/money";
 import { appointmentInclude, paidCents, serviceNames } from "@/lib/queries";
 import { expireStaleHolds } from "@/lib/scheduling";
@@ -106,7 +106,7 @@ export default async function AgendaPage({ searchParams }: PageProps<"/painel/ag
         title={formatDateLong(date)}
         description={
           <>
-            {plural(active.length, "agendamento", "agendamentos")} · previsto {formatMoney(expected)} · recebido {formatMoney(received)}
+            {plural(active.length, "agendamento", "agendamentos")}, previsto {formatMoney(expected)}, recebido {formatMoney(received)}
           </>
         }
         actions={
@@ -223,14 +223,13 @@ export default async function AgendaPage({ searchParams }: PageProps<"/painel/ag
                               style={{ top: (s - gridStart) * PX_PER_MIN, height: Math.max(18, (e - s) * PX_PER_MIN) }}
                             >
                               <b className="font-medium">Bloqueado</b>
-                              {b.reason ? ` · ${b.reason}` : ""}
+                              {b.reason ? `, ${b.reason}` : ""}
                             </Link>
                           );
                         })}
                         {mine.map((a) => {
                           const s = toMin(a.startAt);
                           const e = toMin(a.endAt);
-                          const paid = paidCents(a) >= a.totalCents;
                           const minutes = e - s;
                           return (
                             <Link
@@ -259,12 +258,10 @@ export default async function AgendaPage({ searchParams }: PageProps<"/painel/ag
                                 {a.status === "PENDING_PAYMENT"
                                   ? "Aguardando pagamento"
                                   : a.status === "COMPLETED"
-                                    ? "✓ Concluído"
+                                    ? "Concluído"
                                     : a.status === "NO_SHOW"
                                       ? "Faltou"
-                                      : paid
-                                        ? "Pago"
-                                        : "Não pago"}
+                                      : paymentSituation(a.totalCents, paidCents(a)).label}
                               </p>
                               )}
                             </Link>

@@ -47,11 +47,11 @@ export default async function ProfessionalsPage() {
                 </p>
                 <p className="truncate text-sm text-muted">
                   {days.length
-                    ? `${days.map((d) => WEEKDAYS[d].slice(0, 3)).join(", ")} · ${minutesToHHMM(first!)}–${minutesToHHMM(last!)}`
+                    ? `${days.map((d) => WEEKDAYS[d].slice(0, 3)).join(", ")}, ${minutesToHHMM(first!)} às ${minutesToHHMM(last!)}`
                     : "Sem horário definido"}
                 </p>
                 <p className="truncate text-sm text-muted">
-                  {p.services.length ? p.services.map((s) => s.name).join(" · ") : "Nenhum serviço marcado"}
+                  {p.services.length ? p.services.map((s) => s.name).join(", ") : "Nenhum serviço marcado"}
                 </p>
               </div>
             </Link>

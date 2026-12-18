@@ -19,7 +19,7 @@ export function ClientForm({ client }: { client?: Client }) {
           <Input name="email" type="email" defaultValue={client?.email ?? ""} />
         </Field>
       </div>
-      <Field label="Observações" hint="Preferências, tipo de corte, alergias...">
+      <Field label="Observações" hint="Preferências, tipo de corte, alergias…">
         <Textarea name="notes" defaultValue={client?.notes ?? ""} />
       </Field>
       <div>

@@ -79,7 +79,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/painel/c
                 <div className="text-right text-sm">
                   <p className="font-medium tabular-nums">{formatMoney(spentBy.get(client.id) ?? 0)}</p>
                   <p className="text-muted">
-                    {visit ? `${plural(visit._count, "visita", "visitas")} · última ${formatDateNumeric(toDateStr(visit._max.startAt!, shop.timezone))}` : "Sem visitas"}
+                    {visit ? `${plural(visit._count, "visita", "visitas")}, última ${formatDateNumeric(toDateStr(visit._max.startAt!, shop.timezone))}` : "Sem visitas"}
                   </p>
                 </div>
               </Link>

@@ -52,7 +52,7 @@ export function ServiceForm({
       {service && (
         <ActionForm action={deleteService} confirm="Excluir este serviço? Se ele já foi usado em agendamentos, será apenas desativado.">
           <input type="hidden" name="id" value={service.id} />
-          <SubmitButton variant="danger" size="sm" pendingText="Excluindo...">
+          <SubmitButton variant="danger" size="sm" pendingText="Excluindo…">
             Excluir serviço
           </SubmitButton>
         </ActionForm>

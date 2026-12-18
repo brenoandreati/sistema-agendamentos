@@ -31,8 +31,8 @@ export type Tone = "neutral" | "info" | "success" | "warning" | "danger";
 /** Situação do pagamento de um agendamento. */
 export function paymentSituation(totalCents: number, paidCents: number): { label: string; tone: Tone } {
   if (totalCents > 0 && paidCents >= totalCents) return { label: "Pago", tone: "success" };
-  if (paidCents > 0) return { label: "Pago em parte", tone: "info" };
-  return { label: "Não pago", tone: "warning" };
+  if (paidCents > 0) return { label: "Pago em parte", tone: "warning" };
+  return { label: "Não pago", tone: "neutral" };
 }
 
 export function onlyDigits(value: string): string {

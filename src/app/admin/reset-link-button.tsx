@@ -34,7 +34,7 @@ export function ResetLinkButton({ target, phone, name }: { target: { userId?: st
         disabled={pending}
         onClick={() => startTransition(async () => setResult(await adminCreateResetLink(target)))}
       >
-        <KeyRound className="size-4" aria-hidden /> {pending ? "Gerando..." : "Link de senha nova"}
+        <KeyRound className="size-4" aria-hidden /> {pending ? "Gerando…" : "Link de senha nova"}
       </Button>
       {result?.error && <p className="text-xs text-red-500">{result.error}</p>}
     </div>

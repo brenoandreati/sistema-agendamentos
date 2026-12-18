@@ -40,7 +40,7 @@ export default async function ServicesPage() {
                   {!service.active && <Badge>Inativo</Badge>}
                 </p>
                 <p className="truncate text-sm text-muted">
-                  {durationLabel(service.durationMin)} · {service.professionals.map((p) => p.name).join(", ") || "Nenhum profissional"}
+                  {durationLabel(service.durationMin)}, {service.professionals.map((p) => p.name).join(", ") || "Nenhum profissional"}
                 </p>
               </div>
               <p className="font-semibold tabular-nums">{formatMoney(service.priceCents)}</p>

@@ -86,7 +86,7 @@ export function notifyAppointmentLater(appointmentId: string, kind: keyof typeof
         body:
           kind === "paid-no-slot"
             ? `${appointment.client.name} pagou, mas o horário de ${when} não está mais livre. Devolva o valor ou remarque.`
-            : `${appointment.client.name} · ${serviceNames(appointment)}\n${when} · com ${appointment.professional.name}`,
+            : `${appointment.client.name}, ${serviceNames(appointment)}\n${when}, com ${appointment.professional.name}`,
         url: `/painel/agendamentos/${appointment.id}`,
         tag: appointment.id,
       });
